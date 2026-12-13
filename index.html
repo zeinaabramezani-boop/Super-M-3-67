@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google" content="notranslate" />
+  <title>Super Minds 3 - Final Exam (Units 6 & 7) | Ms. Ramezanzadeh</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #bae6fd;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+      -webkit-user-select: none; user-select: none;
+    }
+    .container {
+      max-width: 720px; margin: 0 auto; background: var(--card);
+      border-radius: 16px; padding: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    header {
+      text-align: center; border-bottom: 2px solid #e0f2fe; padding-bottom: 14px; margin-bottom: 18px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; color: var(--primary-dark); }
+    header p { margin: 0; font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+    .sticky-bar {
+      position: sticky; top: 8px; z-index: 50; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 12px; display: none;
+      justify-content: space-between; align-items: center; margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18); font-size: 0.92rem;
+    }
+    .timer-badge { background: #ef4444; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+    .warning-badge { background: #f59e0b; color: #000; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+    .input-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+    input[type="text"] {
+      width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 10px;
+      font-size: 1rem; outline: none; transition: border-color 0.2s;
+      -webkit-user-select: text; user-select: text;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; background: var(--primary); color: #fff;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #334155; margin-top: 10px; }
+    .btn-success { background: var(--success); margin-top: 10px; }
+    .rules-box {
+      background: #e0f2fe; border-left: 4px solid var(--primary); padding: 12px 14px;
+      border-radius: 8px; font-size: 0.88rem; line-height: 1.55; margin-bottom: 18px;
+    }
+    .section-title {
+      background: #e0f2fe; padding: 9px 12px; border-radius: 8px; font-weight: 800;
+      margin: 22px 0 12px; font-size: 0.98rem; color: #0c4a6e; line-height: 1.45;
+    }
+    .reading-passage {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 0.95rem; line-height: 1.6;
+      color: #1e293b;
+    }
+    .question-card {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 14px;
+      background: #fafafa;
+    }
+    .q-text { font-weight: 700; margin-bottom: 8px; font-size: 0.98rem; line-height: 1.45; }
+    .result-card {
+      text-align: center; padding: 20px; border-radius: 14px; background: #f8fafc;
+      border: 2px solid #cbd5e1;
+    }
+    .score-big { font-size: 2.4rem; font-weight: 900; color: var(--primary-dark); margin: 8px 0; }
+    .status-pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700;
+      font-size: 0.88rem; margin: 10px 0;
+    }
+    .status-sending { background: #fef3c7; color: #92400e; }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .teacher-bar {
+      margin-top: 26px; padding-top: 14px; border-top: 1px dashed #cbd5e1;
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    }
+    .teacher-btn {
+      background: transparent; border: 1px solid #cbd5e1; color: #64748b;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Super Minds 3 — Final Exam (Units 6 & 7)</h1>
+    <p>Instructor: Ms. Ramezanzadeh</p>
+  </header>
+
+  <div id="stickyBar" class="sticky-bar">
+    <span id="studentDisplay">Student</span>
+    <div style="display:flex; gap:8px;">
+      <span id="warningDisplay" class="warning-badge">Tab Switches: 0</span>
+      <span id="timerDisplay" class="timer-badge">25:00</span>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen">
+    <div class="rules-box">
+      <strong>Exam Rules:</strong><br>
+      • Total Questions: <strong>30 Written / Fill-in Questions</strong> (1 point each = 30 points).<br>
+      • Time Limit: <strong>25 minutes</strong>.<br>
+      • Capital letters and small punctuation are accepted.<br>
+      • Do not leave or minimize this page (tab switches are recorded).
+    </div>
+    <div class="input-group">
+      <label for="studentName">Enter Your Full Name:</label>
+      <input type="text" id="studentName" placeholder="e.g., Sara Ahmadi" autocomplete="off" />
+    </div>
+    <button class="btn" onclick="startExam()">Start Exam</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div id="questionsContainer"></div>
+    <button id="submitBtn" class="btn btn-success" onclick="submitExam(false)">Submit Final Exam</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="result-card">
+      <h2 style="margin:0;">Exam Completed</h2>
+      <p id="resName" style="font-weight:700; color:#334155; margin:6px 0;"></p>
+      <div id="resScore" class="score-big">0 / 30</div>
+      <div id="resDetails" style="font-size:0.9rem; color:#475569; margin-bottom:8px;"></div>
+      <div id="syncStatus" class="status-pill status-sending">Sending score to Ms. Ramezanzadeh...</div>
+      <p style="font-size:0.84rem; color:#64748b; margin-top:12px;">
+        Take a screenshot of this page or copy your result below and send it to Ms. Ramezanzadeh.
+      </p>
+      <button class="btn btn-secondary" onclick="copyResultText()">Copy Result Text for Teacher</button>
+    </div>
+  </div>
+
+  <div class="teacher-bar">
+    <button class="teacher-btn" onclick="teacherTestSend()">Teacher Sheet Test</button>
+    <button class="teacher-btn" onclick="teacherReset()">Teacher Reset</button>
+  </div>
+</div>
+
+<!-- Hidden Form Backup Transport -->
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+<form id="hiddenGoogleForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdtKADwdmRGMTv-U6VVwJDwIxx9AHKRaWEWDba-9yyAmmSbbw/formResponse" method="POST" target="hidden_iframe" style="display:none;">
+  <input type="hidden" name="entry.1763978347" id="gf_name" />
+  <input type="hidden" name="entry.1205861638" id="gf_score" />
+  <input type="hidden" name="entry.246646908" id="gf_details" />
+  <input type="hidden" name="entry.679698288" id="gf_warnings" />
+  <input
